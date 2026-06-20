@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import { useChat } from "./ChatContext";
 
@@ -21,12 +22,17 @@ export function Header() {
 	};
 
 	return (
-		<header className="flex h-14 items-center bg-white px-2">
+		<motion.header
+			initial={{ opacity: 0, y: -8 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ duration: 0.2, ease: "easeOut" }}
+			className="flex h-14 items-center bg-white"
+		>
 			<button
 				type="button"
 				onClick={handleBack}
 				aria-label="Back to start"
-				className="absolute left-2 flex h-10 w-10 cursor-pointer border border-gray-300 items-center justify-center text-black hover:bg-gray-100"
+				className="flex h-10 w-10 cursor-pointer border border-gray-300 items-center justify-center text-black hover:bg-gray-100"
 			>
 				<svg
 					width="16"
@@ -52,7 +58,7 @@ export function Header() {
 				type="button"
 				onClick={handleNew}
 				aria-label="New conversation"
-				className="absolute right-2 flex h-10 w-10 cursor-pointer items-center justify-center text-black border border-gray-300 hover:bg-gray-100"
+				className="flex h-10 w-10 cursor-pointer items-center justify-center text-black border border-gray-300 hover:bg-gray-100"
 			>
 				<svg
 					width="16"
@@ -70,6 +76,6 @@ export function Header() {
 					/>
 				</svg>
 			</button>
-		</header>
+		</motion.header>
 	);
 }

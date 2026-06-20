@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from "motion/react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useChat } from "./ChatContext";
@@ -114,35 +115,47 @@ export function InputBar() {
 							: "flex w-9 h-9 items-center justify-center transition-colors duration-150 bg-black text-white cursor-pointer disabled:cursor-default disabled:text-gray-400"
 					}
 				>
-					{isReplying ? (
-						<svg
-							width="20"
-							height="20"
-							viewBox="0 0 16 16"
-							fill="currentColor"
-							aria-hidden="true"
-						>
-							<title>Jarvis is replying</title>
-							<rect x="4" y="4" width="8" height="8" />
-						</svg>
-					) : (
-						<svg
-							width="20"
-							height="20"
-							viewBox="0 0 16 16"
-							fill="none"
-							aria-hidden="true"
-						>
-							<title>Send</title>
-							<path
-								d="M8 13 V3 M3 8 L8 3 L13 8"
-								stroke="currentColor"
-								strokeWidth="1.5"
-								strokeLinecap="square"
-								strokeLinejoin="miter"
-							/>
-						</svg>
-					)}
+					<AnimatePresence mode="wait" initial={false}>
+						{isReplying ? (
+							<motion.svg
+								key="square"
+								width="20"
+								height="20"
+								viewBox="0 0 16 16"
+								fill="currentColor"
+								aria-hidden="true"
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 0.15, ease: "easeOut" }}
+							>
+								<title>Jarvis is replying</title>
+								<rect x="4" y="4" width="8" height="8" />
+							</motion.svg>
+						) : (
+							<motion.svg
+								key="arrow"
+								width="20"
+								height="20"
+								viewBox="0 0 16 16"
+								fill="none"
+								aria-hidden="true"
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 0.15, ease: "easeOut" }}
+							>
+								<title>Send</title>
+								<path
+									d="M8 13 V3 M3 8 L8 3 L13 8"
+									stroke="currentColor"
+									strokeWidth="1.5"
+									strokeLinecap="square"
+									strokeLinejoin="miter"
+								/>
+							</motion.svg>
+						)}
+					</AnimatePresence>
 				</button>
 			</div>
 		</div>

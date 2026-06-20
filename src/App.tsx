@@ -1,11 +1,24 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Chat } from "./Chat";
+import { ChatProvider } from "./ChatContext";
+import { Layout } from "./Layout";
+import { Root } from "./Root";
+
+const router = createBrowserRouter([
+	{
+		element: <Layout />,
+		children: [
+			{ path: "/", element: <Root /> },
+			{ path: "/chat", element: <Chat /> },
+		],
+	},
+]);
+
 function App() {
 	return (
-		<div className="flex justify-center h-screen w-screen py-10">
-			<h1 className="text-5xl mx-auto w-fit h-fit border p-2 border-gray-400 font-light">
-				Jarvis Bar POC
-			</h1>
-		</div>
+		<ChatProvider>
+			<RouterProvider router={router} />
+		</ChatProvider>
 	);
 }
-
 export default App;

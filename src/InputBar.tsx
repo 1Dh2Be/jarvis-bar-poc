@@ -3,14 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { useChat } from "./ChatContext";
 
 export function InputBar() {
-	const { input, setInput, sendMessage } = useChat();
+	const { input, setInput, sendMessage, messages } = useChat();
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const navigate = useNavigate();
 	const [searchMode, setSearchMode] = useState(false);
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: messages.length is a trigger, not read — refocus on mount, after send, after clear
 	useEffect(() => {
 		textareaRef.current?.focus();
-	}, []);
+	}, [messages.length]);
 
 	const canSend = input.trim() !== "";
 

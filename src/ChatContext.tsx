@@ -11,9 +11,11 @@ import type { Message } from "./types";
 
 type ChatContextValue = {
 	messages: Message[];
+	title: string;
 	input: string;
 	setInput: (value: string) => void;
 	sendMessage: () => void;
+	clearConversation: () => void;
 };
 
 const ChatContext = createContext<ChatContextValue | null>(null);
@@ -49,9 +51,23 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 		setInput("");
 	}, [input, roundRobinIndex]);
 
+	const clearConversation = useCallback(() => {
+		setMessages([]);
+		setRoundRobinIndex(0);
+	}, []);
+
+	const title = messages[0]?.author === "user" ? messages[0].text : "";
+
 	const value = useMemo<ChatContextValue>(
-		() => ({ messages, input, setInput, sendMessage }),
-		[messages, input, sendMessage],
+		() => ({
+			messages,
+			title,
+			input,
+			setInput,
+			sendMessage,
+			clearConversation,
+		}),
+		[messages, title, input, sendMessage, clearConversation],
 	);
 
 	return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

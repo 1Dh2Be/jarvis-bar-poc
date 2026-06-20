@@ -22,6 +22,8 @@ type ChatContextValue = {
 const ChatContext = createContext<ChatContextValue | null>(null);
 
 const PHASE_TICK_MS = 800;
+const STREAM_TICK_MS = 60;
+const WORDS_PER_CHUNK = 3;
 
 let nextId = 0;
 const makeId = () => {
@@ -31,6 +33,17 @@ const makeId = () => {
 
 const setJarvisPhase = (prev: Message[], id: string, phase: Phase): Message[] =>
 	prev.map((m) => (m.id === id && m.author === "jarvis" ? { ...m, phase } : m));
+
+const appendJarvisText = (
+	prev: Message[],
+	id: string,
+	chunk: string,
+): Message[] =>
+	prev.map((m) =>
+		m.id === id && m.author === "jarvis"
+			? { ...m, text: m.text === "" ? chunk : `${m.text} ${chunk}` }
+			: m,
+	);
 
 export function ChatProvider({ children }: { children: ReactNode }) {
 	const [messages, setMessages] = useState<Message[]>([]);
@@ -52,10 +65,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 			author: "user",
 			text: trimmed,
 		};
+		const fullReply = cannedReplies[roundRobinIndex % cannedReplies.length];
 		const jarvisMessage: Message = {
 			id: makeId(),
 			author: "jarvis",
-			text: cannedReplies[roundRobinIndex % cannedReplies.length],
+			text: "",
 			phase: "thinking",
 		};
 
@@ -69,7 +83,24 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 			);
 		}, PHASE_TICK_MS);
 		const t2 = setTimeout(() => {
-			setMessages((prev) => setJarvisPhase(prev, jarvisMessage.id, "done"));
+			setMessages((prev) =>
+				setJarvisPhase(prev, jarvisMessage.id, "responding"),
+			);
+			const words = fullReply.split(/\s+/).filter(Boolean);
+			let wordIndex = 0;
+			const streamInterval = setInterval(() => {
+				if (wordIndex >= words.length) {
+					clearInterval(streamInterval);
+					setMessages((prev) => setJarvisPhase(prev, jarvisMessage.id, "done"));
+					return;
+				}
+				const chunk = words
+					.slice(wordIndex, wordIndex + WORDS_PER_CHUNK)
+					.join(" ");
+				wordIndex += WORDS_PER_CHUNK;
+				setMessages((prev) => appendJarvisText(prev, jarvisMessage.id, chunk));
+			}, STREAM_TICK_MS);
+			pendingTimers.current.push(streamInterval);
 		}, PHASE_TICK_MS * 2);
 		pendingTimers.current.push(t1, t2);
 	}, [input, roundRobinIndex]);

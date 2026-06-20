@@ -1,4 +1,4 @@
-export type Phase = "thinking" | "looking up" | "done";
+export type Phase = "thinking" | "looking up" | "responding" | "done";
 
 export type UserMessage = {
 	id: string;

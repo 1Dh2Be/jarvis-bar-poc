@@ -106,6 +106,7 @@ A future production version will likely swap this for a stream-of-content-blocks
 - Trim whitespace before checking emptiness; never push an empty Message.
 - Placeholder: "Ask Jarvis…".
 - Autofocus on root view mount and after each transition to `done`.
+- **Placeholder controls below the textarea (left side):** an attach button (`+` icon) and a search-mode toggle (globe icon). Both are UI-only stubs in this POC — the attach button is a no-op (image/file uploads are out of scope), and the search-mode button is a local visual toggle that flips to a filled-black state when active but has no effect on Jarvis's replies. They live in the persistent input bar and therefore appear on both `/` and `/chat`. Wiring real behavior to either button is deferred to the production feature.
 
 ### Header (chat view only)
 

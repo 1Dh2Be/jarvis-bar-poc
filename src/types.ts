@@ -1,3 +1,5 @@
+export type Phase = "thinking" | "looking up" | "done";
+
 export type UserMessage = {
 	id: string;
 	author: "user";
@@ -8,6 +10,7 @@ export type JarvisMessage = {
 	id: string;
 	author: "jarvis";
 	text: string;
+	phase: Phase;
 };
 
 export type Message = UserMessage | JarvisMessage;

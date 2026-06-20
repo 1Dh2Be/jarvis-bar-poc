@@ -8,12 +8,15 @@ export function InputBar() {
 	const navigate = useNavigate();
 	const [searchMode, setSearchMode] = useState(false);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: messages.length is a trigger, not read — refocus on mount, after send, after clear
-	useEffect(() => {
-		textareaRef.current?.focus();
-	}, [messages.length]);
+	const lastMessage = messages[messages.length - 1];
+	const isReplying =
+		lastMessage?.author === "jarvis" && lastMessage.phase !== "done";
 
-	const canSend = input.trim() !== "";
+	useEffect(() => {
+		if (!isReplying) textareaRef.current?.focus();
+	}, [isReplying]);
+
+	const canSend = input.trim() !== "" && !isReplying;
 
 	const handleSend = () => {
 		if (!canSend) return;
@@ -104,25 +107,42 @@ export function InputBar() {
 					type="button"
 					onClick={handleSend}
 					disabled={!canSend}
-					aria-label="Send"
-					className="flex w-9 h-9 items-center justify-center transition-colors duration-150 bg-black text-white cursor-pointer disabled:cursor-default disabled:text-gray-400"
+					aria-label={isReplying ? "Jarvis is replying" : "Send"}
+					className={
+						isReplying
+							? "flex w-9 h-9 items-center justify-center bg-black text-white cursor-default"
+							: "flex w-9 h-9 items-center justify-center transition-colors duration-150 bg-black text-white cursor-pointer disabled:cursor-default disabled:text-gray-400"
+					}
 				>
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 16 16"
-						fill="none"
-						aria-hidden="true"
-					>
-						<title>Send</title>
-						<path
-							d="M8 13 V3 M3 8 L8 3 L13 8"
-							stroke="currentColor"
-							strokeWidth="1.5"
-							strokeLinecap="square"
-							strokeLinejoin="miter"
-						/>
-					</svg>
+					{isReplying ? (
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 16 16"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<title>Jarvis is replying</title>
+							<rect x="4" y="4" width="8" height="8" />
+						</svg>
+					) : (
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 16 16"
+							fill="none"
+							aria-hidden="true"
+						>
+							<title>Send</title>
+							<path
+								d="M8 13 V3 M3 8 L8 3 L13 8"
+								stroke="currentColor"
+								strokeWidth="1.5"
+								strokeLinecap="square"
+								strokeLinejoin="miter"
+							/>
+						</svg>
+					)}
 				</button>
 			</div>
 		</div>

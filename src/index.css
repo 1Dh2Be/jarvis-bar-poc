@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+@keyframes phase-sweep {
+	from {
+		background-position: 100% center;
+	}
+	to {
+		background-position: 0% center;
+	}
+}
+
+.phase-sweep {
+	background-image: linear-gradient(
+		90deg,
+		rgb(209 213 219) 0%,
+		rgb(209 213 219) 35%,
+		rgb(0 0 0) 50%,
+		rgb(209 213 219) 65%,
+		rgb(209 213 219) 100%
+	);
+	background-size: 200% auto;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	animation: phase-sweep 1s linear infinite;
+}

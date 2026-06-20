@@ -81,6 +81,7 @@ Sending a Message from the root view navigates to the chat view, where Jarvis re
 - **Streaming**: the chosen reply string is split on whitespace; chunks of ~3 words are appended to the Jarvis Message's `text` field every ~60ms.
 - **Input gating during Phase**: while the last Jarvis Message's phase is not `done`, the send button is disabled and shows a filled square instead of the arrow. Typing remains enabled.
 - **Cleanup on abandon**: clicking back or "+" while a Phase is in flight must cancel pending `setTimeout`s so they don't fire against cleared state.
+- **Phase text shimmer**: while in any non-`done` Phase, the phase label ("Thinking…", "Looking up…") renders a continuous left-to-right "shine" sweep — a black gradient peak slides across the gray base text on a ~1s loop. Pure CSS via `background-clip: text` + a `@keyframes` animation; no per-character JS. The sweep loops until the Phase ends.
 
 ### Phase shape (from prototype design)
 

@@ -1,4 +1,10 @@
-import type { Message as MessageT } from "./types";
+import type { JarvisMessage, Message as MessageT } from "./types";
+
+const phaseLabel: Record<JarvisMessage["phase"], string | null> = {
+	thinking: "Thinking…",
+	"looking up": "Looking up…",
+	done: null,
+};
 
 export function Message({ message }: { message: MessageT }) {
 	if (message.author === "user") {
@@ -10,10 +16,17 @@ export function Message({ message }: { message: MessageT }) {
 			</div>
 		);
 	}
+	const label = phaseLabel[message.phase];
 	return (
 		<div className="flex justify-start">
 			<div className="max-w-[80%] bg-white p-2 text-gray-900">
-				{message.text}
+				{label === null ? (
+					message.text
+				) : (
+					<span key={label} className="phase-sweep italic">
+						{label}
+					</span>
+				)}
 			</div>
 		</div>
 	);

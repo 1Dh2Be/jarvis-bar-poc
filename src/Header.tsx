@@ -1,9 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import { useChat } from "./ChatContext";
 
+const MAX_TITLE_LENGTH = 20;
+
 export function Header() {
 	const { title, clearConversation } = useChat();
 	const navigate = useNavigate();
+	const displayTitle =
+		title.length > MAX_TITLE_LENGTH
+			? `${title.slice(0, MAX_TITLE_LENGTH - 1)}…`
+			: title;
 
 	const handleBack = () => {
 		clearConversation();
@@ -15,7 +21,7 @@ export function Header() {
 	};
 
 	return (
-		<header className="sticky top-0 z-10 flex h-14 items-center bg-white px-2">
+		<header className="flex h-14 items-center bg-white px-2">
 			<button
 				type="button"
 				onClick={handleBack}
@@ -40,7 +46,7 @@ export function Header() {
 				</svg>
 			</button>
 			<div className="w-full truncate px-14 text-center text-black text-sm">
-				{title ? title : "New chat"}
+				{displayTitle ? displayTitle : "New chat"}
 			</div>
 			<button
 				type="button"

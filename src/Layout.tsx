@@ -4,7 +4,7 @@ import { InputBar } from "./InputBar";
 export function Layout() {
 	return (
 		<div className="flex h-screen w-screen flex-col bg-white px-5 py-3">
-			<main className="min-h-0 flex-1 overflow-y-auto">
+			<main className="min-h-0 flex-1">
 				<Outlet />
 			</main>
 			<div className="p-4 h-fit">

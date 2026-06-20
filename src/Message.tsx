@@ -10,7 +10,7 @@ export function Message({ message }: { message: MessageT }) {
 	if (message.author === "user") {
 		return (
 			<div className="flex justify-end">
-				<div className="max-w-[80%] border border-gray-300 bg-gray-50 p-2 text-gray-900">
+				<div className="max-w-[80%] wrap-break-word border border-gray-300 bg-gray-50 p-2 text-gray-900">
 					{message.text}
 				</div>
 			</div>
@@ -19,7 +19,7 @@ export function Message({ message }: { message: MessageT }) {
 	const label = getPhaseLabel(message.phase);
 	return (
 		<div className="flex justify-start">
-			<div className="max-w-[80%] bg-white p-2 text-gray-900">
+			<div className="max-w-[80%] whitespace-pre-wrap wrap-break-word bg-white p-2 text-gray-900">
 				{label === null ? (
 					message.text
 				) : (
